@@ -10,9 +10,7 @@
       - kolla-ansible-scenario-cells
       - kolla-ansible-scenario-cephadm
       - kolla-ansible-scenario-cloudkitty
-      # NOTE(mnasiadka): Failing since
-      # https://review.opendev.org/c/openstack/kolla-ansible/+/864780
-      # - kolla-ansible-scenario-container-engine-migration
+      - kolla-ansible-scenario-container-engine-migration
       - kolla-ansible-scenario-federation
       - kolla-ansible-scenario-haproxy-fqdn
       - kolla-ansible-scenario-kayobe
@@ -31,8 +29,7 @@
       - kolla-ansible-scenario-prometheus-opensearch
       # NOTE(mnasiadka): SSO and non-SSO tests are failing
       #- kolla-ansible-scenario-skyline
-      # NOTE: Master is not currently a SLURP release.
-      #- kolla-ansible-scenario-slurp
+      - kolla-ansible-scenario-slurp
       - kolla-ansible-scenario-telemetry
       - openstack-cover-jobs
       # NOTE: openstack-python3-jobs in 2026.2 cycle pulls in

@@ -3,9 +3,11 @@
     name: kolla-ansible-telemetry-base
     parent: kolla-ansible-base
     voting: false
-    files:
+    files: !override
       - ^ansible/group_vars/all/(aodh|ceilometer|gnocchi|valkey).yml
       - ^ansible/roles/(aodh|ceilometer|gnocchi|valkey)/
+      - ^tests/scenarios/telemetry.yml
+      - ^tests/templates/globals-scenario/telemetry\.j2
       - ^tests/test-telemetry.sh
     vars:
       scenario: telemetry

@@ -17,14 +17,15 @@
       - ^ansible/group_vars/all/common.yml
       - ^ansible/roles/certificates/
       - ^requirements-core.yml
+      - ^roles/(bridge|multi-node-.*|openstack-clients|veth)/
       - ^roles/kolla-ansible-(check|test-dashboard)/
+      - ^roles/kolla-ansible-upgrade/
       - ^tests/check-(config|failure|logs).sh
       - ^tests/get_logs.sh
       - ^tests/init-core-openstack.sh
       - ^tests/(run|pre|post).yml
       - ^tests/setup_gate.sh
       - ^tests/templates/(ansible.cfg|inventory|globals-default).j2
-      - ^tests/upgrade.sh
     irrelevant-files:
       - ^.*\.md$
       - ^.*\.rst$
@@ -61,7 +62,7 @@
       api_network_prefix: "192.0.2."
       api_network_prefix_length: "24"
       base_distro: "{{ zuul.job.split('-').2 }}"
-      configure_swap_size: 0
+      configure_swap_size: 2048
       container_engine: "docker"
       is_upgrade: "{{ 'upgrade' in zuul.job }}"
       is_slurp: "{{ 'slurp' in zuul.job }}"
@@ -78,7 +79,7 @@
       neutron_tenant_network_dns_server: "8.8.8.8"
       neutron_tenant_network_prefix: "203.0.113."
       neutron_tenant_network_prefix_length: "24"
-      previous_release: "{{ '2025.1' if is_slurp else '2026.1' }}"
+      previous_release: "{{ '2026.1' if is_slurp else '2026.2' }}"
       scenario: core
       scenario_images_core:
         - ^cron
