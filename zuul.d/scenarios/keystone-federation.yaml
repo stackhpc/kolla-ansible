@@ -28,6 +28,11 @@
     parent: kolla-ansible-federation-base
     nodeset: kolla-ansible-ubuntu-noble-multi-8GB
 
+- job:
+    name: kolla-ansible-ubuntu-resolute-federation
+    parent: kolla-ansible-federation-base
+    nodeset: kolla-ansible-ubuntu-resolute-multi-8GB
+
 - project-template:
     name: kolla-ansible-scenario-federation
     description: |
@@ -37,3 +42,4 @@
         - kolla-ansible-debian-trixie-federation
         - kolla-ansible-rocky-10-federation
         - kolla-ansible-ubuntu-noble-federation
+        - kolla-ansible-ubuntu-resolute-federation

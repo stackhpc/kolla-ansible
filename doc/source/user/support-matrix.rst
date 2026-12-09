@@ -10,6 +10,7 @@ Kolla Ansible supports the following host Operating Systems (OS):
 * Debian Trixie (13)
 * Rocky Linux 10
 * Ubuntu Noble (24.04)
+* Ubuntu Resolute (26.04)
 
 Supported container images
 ~~~~~~~~~~~~~~~~~~~~~~~~~~

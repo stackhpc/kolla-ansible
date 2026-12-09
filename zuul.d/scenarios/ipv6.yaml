@@ -35,6 +35,11 @@
     parent: kolla-ansible-ipv6-base
     nodeset: kolla-ansible-ubuntu-noble-multi-8GB
 
+- job:
+    name: kolla-ansible-ubuntu-resolute-ipv6
+    parent: kolla-ansible-ipv6-base
+    nodeset: kolla-ansible-ubuntu-resolute-multi-8GB
+
 - project-template:
     name: kolla-ansible-scenario-ipv6
     description: |
@@ -44,3 +49,4 @@
         - kolla-ansible-debian-trixie-ipv6
         - kolla-ansible-rocky-10-ipv6
         - kolla-ansible-ubuntu-noble-ipv6
+        - kolla-ansible-ubuntu-resolute-ipv6

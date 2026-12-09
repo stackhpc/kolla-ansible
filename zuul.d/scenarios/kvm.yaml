@@ -26,6 +26,11 @@
     parent: kolla-ansible-kvm-base
     nodeset: kolla-ansible-ubuntu-noble-nested-virt
 
+- job:
+    name: kolla-ansible-ubuntu-resolute-kvm
+    parent: kolla-ansible-kvm-base
+    nodeset: kolla-ansible-ubuntu-resolute-nested-virt
+
 - project-template:
     name: kolla-ansible-scenario-kvm
     description: |
@@ -35,3 +40,4 @@
         - kolla-ansible-debian-trixie-kvm
         - kolla-ansible-rocky-10-kvm
         - kolla-ansible-ubuntu-noble-kvm
+        - kolla-ansible-ubuntu-resolute-kvm

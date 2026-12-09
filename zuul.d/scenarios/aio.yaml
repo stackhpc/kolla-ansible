@@ -148,6 +148,31 @@
     nodeset: kolla-ansible-ubuntu-noble-8GB
     timeout: 10800
 
+- job:
+    name: kolla-ansible-ubuntu-resolute
+    parent: kolla-ansible-aio-base
+    nodeset: kolla-ansible-ubuntu-resolute-8GB
+    voting: false
+    vars:
+      kolla_build_images: true
+
+- job:
+    name: kolla-ansible-ubuntu-resolute-aarch64
+    parent: kolla-ansible-ubuntu-resolute
+    nodeset: kolla-ansible-ubuntu-resolute-aarch64-16GB
+    voting: false
+    vars:
+      kolla_build_images: true
+
+- job:
+    name: kolla-ansible-ubuntu-resolute-podman
+    parent: kolla-ansible-ubuntu-resolute
+    nodeset: kolla-ansible-ubuntu-resolute-8GB
+    vars:
+      container_engine: podman
+      kolla_build_images: true
+    voting: false
+
 - project-template:
     name: kolla-ansible-scenario-aio
     description: |
@@ -163,6 +188,8 @@
         - kolla-ansible-ubuntu-noble
         - kolla-ansible-ubuntu-noble-podman
         - kolla-ansible-ubuntu-noble-upgrade
+        - kolla-ansible-ubuntu-resolute
+        - kolla-ansible-ubuntu-resolute-podman
     gate:
       jobs:
         - kolla-ansible-debian-trixie
@@ -185,3 +212,4 @@
         - kolla-ansible-ubuntu-noble-aarch64
         - kolla-ansible-ubuntu-noble-aarch64-podman
         - kolla-ansible-ubuntu-noble-aarch64-upgrade
+        - kolla-ansible-ubuntu-resolute-aarch64

@@ -23,14 +23,24 @@
     nodeset: kolla-ansible-debian-trixie-multi-16GB
 
 - job:
-    name: kolla-ansible-ubuntu-container-engine-migration
+    name: kolla-ansible-ubuntu-noble-container-engine-migration
     parent: kolla-ansible-container-engine-migration-base
     nodeset: kolla-ansible-ubuntu-noble-8GB
 
 - job:
-    name: kolla-ansible-ubuntu-container-engine-migration-multinode
+    name: kolla-ansible-ubuntu-noble-container-engine-migration-multinode
     parent: kolla-ansible-container-engine-migration-base
     nodeset: kolla-ansible-ubuntu-noble-multi-8GB
+
+- job:
+    name: kolla-ansible-ubuntu-resolute-container-engine-migration
+    parent: kolla-ansible-container-engine-migration-base
+    nodeset: kolla-ansible-ubuntu-resolute-8GB
+
+- job:
+    name: kolla-ansible-ubuntu-resolute-container-engine-migration-multinode
+    parent: kolla-ansible-container-engine-migration-base
+    nodeset: kolla-ansible-ubuntu-resolute-multi-8GB
 
 - project-template:
     name: kolla-ansible-scenario-container-engine-migration
@@ -40,5 +50,7 @@
       jobs:
         - kolla-ansible-debian-container-engine-migration
         - kolla-ansible-debian-container-engine-migration-multinode
-        - kolla-ansible-ubuntu-container-engine-migration
-        - kolla-ansible-ubuntu-container-engine-migration-multinode
+        - kolla-ansible-ubuntu-noble-container-engine-migration
+        - kolla-ansible-ubuntu-noble-container-engine-migration-multinode
+        - kolla-ansible-ubuntu-resolute-container-engine-migration
+        - kolla-ansible-ubuntu-resolute-container-engine-migration-multinode

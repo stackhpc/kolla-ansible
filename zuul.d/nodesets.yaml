@@ -178,3 +178,59 @@
         label: ubuntu-noble-8GB
       - name: ternary2
         label: ubuntu-noble-8GB
+
+- nodeset:
+    name: kolla-ansible-ubuntu-resolute-8GB
+    nodes:
+      - name: primary
+        label: ubuntu-resolute-8GB
+
+- nodeset:
+    name: kolla-ansible-ubuntu-resolute-16GB
+    nodes:
+      - name: primary
+        label: ubuntu-resolute-16GB
+
+- nodeset:
+    name: kolla-ansible-ubuntu-resolute-aarch64-16GB
+    nodes:
+      - name: primary
+        label: ubuntu-resolute-arm64-16GB
+
+- nodeset:
+    name: kolla-ansible-ubuntu-resolute-multi-8GB
+    nodes:
+      - name: primary
+        label: ubuntu-resolute-8GB
+      - name: secondary1
+        label: ubuntu-resolute-8GB
+      - name: secondary2
+        label: ubuntu-resolute-8GB
+
+- nodeset:
+    name: kolla-ansible-ubuntu-resolute-multi-16GB
+    nodes:
+      - name: primary
+        label: ubuntu-resolute-16GB
+      - name: secondary1
+        label: ubuntu-resolute-16GB
+      - name: secondary2
+        label: ubuntu-resolute-16GB
+
+- nodeset:
+    name: kolla-ansible-ubuntu-resolute-nested-virt
+    nodes:
+      - name: primary
+        label: ubuntu-resolute-nested-virt-8GB
+
+- nodeset:
+    name: kolla-ansible-ubuntu-resolute-masakari-8GB
+    nodes:
+      - name: primary
+        label: ubuntu-resolute-8GB
+      - name: secondary
+        label: ubuntu-resolute-8GB
+      - name: ternary1
+        label: ubuntu-resolute-8GB
+      - name: ternary2
+        label: ubuntu-resolute-8GB

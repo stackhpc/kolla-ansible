@@ -26,6 +26,11 @@
     parent: kolla-ansible-octavia-base
     nodeset: kolla-ansible-ubuntu-noble-16GB
 
+- job:
+    name: kolla-ansible-ubuntu-resolute-octavia
+    parent: kolla-ansible-octavia-base
+    nodeset: kolla-ansible-ubuntu-resolute-16GB
+
 - project-template:
     name: kolla-ansible-scenario-octavia
     description: |
@@ -34,3 +39,4 @@
       jobs:
         - kolla-ansible-debian-trixie-octavia
         - kolla-ansible-ubuntu-noble-octavia
+        - kolla-ansible-ubuntu-resolute-octavia

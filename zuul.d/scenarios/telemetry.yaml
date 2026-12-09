@@ -32,6 +32,11 @@
     parent: kolla-ansible-telemetry-base
     nodeset: kolla-ansible-ubuntu-noble-16GB
 
+- job:
+    name: kolla-ansible-ubuntu-resolute-telemetry
+    parent: kolla-ansible-telemetry-base
+    nodeset: kolla-ansible-ubuntu-resolute-16GB
+
 - project-template:
     name: kolla-ansible-scenario-telemetry
     description: |
@@ -41,3 +46,4 @@
         - kolla-ansible-debian-trixie-telemetry
         - kolla-ansible-rocky-10-telemetry
         - kolla-ansible-ubuntu-noble-telemetry
+        - kolla-ansible-ubuntu-resolute-telemetry

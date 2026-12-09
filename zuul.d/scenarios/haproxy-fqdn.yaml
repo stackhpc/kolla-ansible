@@ -30,6 +30,11 @@
     parent: kolla-ansible-haproxy-fqdn-base
     nodeset: kolla-ansible-ubuntu-noble-8GB
 
+- job:
+    name: kolla-ansible-ubuntu-resolute-haproxy-fqdn
+    parent: kolla-ansible-haproxy-fqdn-base
+    nodeset: kolla-ansible-ubuntu-resolute-8GB
+
 - project-template:
     name: kolla-ansible-scenario-haproxy-fqdn
     description: |
@@ -39,3 +44,4 @@
         - kolla-ansible-debian-trixie-haproxy-fqdn
         - kolla-ansible-rocky-10-haproxy-fqdn
         - kolla-ansible-ubuntu-noble-haproxy-fqdn
+        - kolla-ansible-ubuntu-resolute-haproxy-fqdn

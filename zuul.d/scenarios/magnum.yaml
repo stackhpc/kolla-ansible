@@ -33,6 +33,11 @@
     parent: kolla-ansible-magnum-base
     nodeset: kolla-ansible-ubuntu-noble-8GB
 
+- job:
+    name: kolla-ansible-ubuntu-resolute-magnum
+    parent: kolla-ansible-magnum-base
+    nodeset: kolla-ansible-ubuntu-resolute-8GB
+
 - project-template:
     name: kolla-ansible-scenario-magnum
     description: |
@@ -42,3 +47,4 @@
         - kolla-ansible-debian-trixie-magnum
         - kolla-ansible-rocky-10-magnum
         - kolla-ansible-ubuntu-noble-magnum
+        - kolla-ansible-ubuntu-resolute-magnum

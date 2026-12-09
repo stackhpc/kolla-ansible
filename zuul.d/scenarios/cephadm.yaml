@@ -71,6 +71,14 @@
     nodeset: kolla-ansible-ubuntu-noble-multi-16GB
     timeout: 10800
 
+- job:
+    name: kolla-ansible-ubuntu-resolute-cephadm
+    parent: kolla-ansible-cephadm-base
+    nodeset: kolla-ansible-ubuntu-resolute-multi-16GB
+    timeout: 10800
+    vars:
+      cephadm_use_package_from_distribution: true
+
 - project-template:
     name: kolla-ansible-scenario-cephadm
     description: |
@@ -87,3 +95,4 @@
         # https://bugs.launchpad.net/ubuntu/+source/linux/+bug/2171558
         #- kolla-ansible-ubuntu-noble-cephadm
         #- kolla-ansible-ubuntu-noble-cephadm-upgrade
+        #- kolla-ansible-ubuntu-resolute-cephadm

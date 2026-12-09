@@ -60,6 +60,11 @@
     parent: kolla-ansible-ubuntu-noble-ironic
     nodeset: kolla-ansible-ubuntu-noble-16GB
 
+- job:
+    name: kolla-ansible-ubuntu-resolute-ironic
+    parent: kolla-ansible-ironic-base
+    nodeset: kolla-ansible-ubuntu-resolute-16GB
+
 - project-template:
     name: kolla-ansible-scenario-ironic
     description: |
@@ -72,6 +77,7 @@
         - kolla-ansible-rocky-10-ironic-upgrade
         - kolla-ansible-ubuntu-noble-ironic
         - kolla-ansible-ubuntu-noble-ironic-upgrade
+        - kolla-ansible-ubuntu-resolute-ironic
     experimental:
       jobs:
         - kolla-ansible-debian-trixie-aarch64-ironic

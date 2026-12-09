@@ -52,6 +52,11 @@
     vars:
       kolla_build_images: true
 
+- job:
+    name: kolla-ansible-ubuntu-resolute-bifrost
+    parent: kolla-ansible-bifrost-base
+    nodeset: kolla-ansible-ubuntu-resolute-8GB
+
 - project-template:
     name: kolla-ansible-scenario-bifrost
     description: |
@@ -61,6 +66,7 @@
         - kolla-ansible-debian-trixie-bifrost
         - kolla-ansible-rocky-10-bifrost
         - kolla-ansible-ubuntu-noble-bifrost
+        - kolla-ansible-ubuntu-resolute-bifrost
     experimental:
       jobs:
         - kolla-ansible-debian-trixie-aarch64-bifrost

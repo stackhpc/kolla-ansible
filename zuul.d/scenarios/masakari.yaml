@@ -33,6 +33,11 @@
     parent: kolla-ansible-masakari-base
     nodeset: kolla-ansible-ubuntu-noble-masakari-8GB
 
+- job:
+    name: kolla-ansible-ubuntu-resolute-masakari
+    parent: kolla-ansible-masakari-base
+    nodeset: kolla-ansible-ubuntu-resolute-masakari-8GB
+
 - project-template:
     name: kolla-ansible-scenario-masakari
     description: |
@@ -42,3 +47,4 @@
         - kolla-ansible-debian-trixie-masakari
         - kolla-ansible-rocky-10-masakari
         - kolla-ansible-ubuntu-noble-masakari
+        - kolla-ansible-ubuntu-resolute-masakari

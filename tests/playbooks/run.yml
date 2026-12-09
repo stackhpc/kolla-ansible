@@ -83,6 +83,10 @@
     kolla_build_config:
       DEFAULT:
         base: "{{ base_distro }}"
+        base_tag: >
+          {{ ansible_facts.distribution_major_version if ansible_facts.distribution == "Rocky"
+          else ansible_facts.distribution_version if ansible_facts.distribution == "Ubuntu"
+          else ansible_facts.distribution_release }}
         engine: "{{ container_engine }}"
         logs_dir: /tmp/logs/build
         namespace: lokolla
