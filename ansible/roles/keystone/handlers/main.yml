@@ -54,6 +54,14 @@
     dimensions: "{{ service.dimensions }}"
     healthcheck: "{{ service.healthcheck | default(omit) }}"
 
+# NOTE: keystone-api only starts once Fernet keys are present. Distribute them
+# before it is restarted, so that it does not wait for keys that deploy.yml
+# would only distribute after all handlers have run.
+- name: Distribute fernet keys
+  ansible.builtin.include_tasks: distribute_fernet.yml
+  listen:
+    - Restart keystone-api container
+
 - name: Restart keystone-api container
   vars:
     service_name: "keystone-api"
@@ -67,6 +75,8 @@
     volumes: "{{ service.volumes | reject('equalto', '') | list }}"
     dimensions: "{{ service.dimensions }}"
     healthcheck: "{{ service.healthcheck | default(omit) }}"
+    wait_for_healthy: "{{ service.wait_for_healthy | default(false) }}"
+  throttle: "{{ keystone_api_restart_throttle }}"
 
 - name: Restart keystone-httpd container
   vars:
@@ -81,6 +91,8 @@
     volumes: "{{ service.volumes | reject('equalto', '') | list }}"
     dimensions: "{{ service.dimensions }}"
     healthcheck: "{{ service.healthcheck | default(omit) }}"
+    wait_for_healthy: "{{ service.wait_for_healthy | default(false) }}"
+  throttle: "{{ keystone_httpd_restart_throttle }}"
 
 - name: Finish keystone database upgrade
   vars:

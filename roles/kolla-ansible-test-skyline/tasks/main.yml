@@ -1,0 +1,74 @@
+---
+- name: Test Skyline
+  environment:
+    OS_CLIENT_CONFIG_FILE: "{{ test_skyline_clouds_yaml }}"
+  vars:
+    ansible_python_interpreter: "{{ kolla_ansible_venv_path }}/bin/python"
+  module_defaults:
+    group/openstack.cloud.openstack:
+      cloud: "{{ test_skyline_cloud }}"
+  block:
+    - name: Get Skyline service
+      openstack.cloud.catalog_service_info:
+        name: skyline
+      register: test_skyline_service
+
+    - name: Get Skyline public endpoint
+      openstack.cloud.resources:
+        service: identity
+        type: endpoint
+        parameters:
+          interface: public
+          service_id: "{{ test_skyline_service.services[0].id }}"
+      register: test_skyline_endpoint
+
+    # NOTE: 9998 is the default port for Skyline apiserver, 9999 for Skyline
+    # console.
+    - name: Set Skyline console API URL
+      ansible.builtin.set_fact:
+        test_skyline_api_url: >-
+          {{ test_skyline_endpoint.resources[0].url | replace('9998', '9999') }}/api/openstack/skyline/api/v1
+
+    - name: Log in to Skyline
+      when: not test_skyline_sso_enabled | bool
+      block:
+        - name: Read clouds.yaml
+          ansible.builtin.slurp:
+            src: "{{ test_skyline_clouds_yaml }}"
+          register: test_skyline_clouds
+
+        - name: Log in to Skyline with Keystone credentials
+          vars:
+            test_skyline_auth: "{{ (test_skyline_clouds.content | b64decode | from_yaml).clouds[test_skyline_cloud] }}"
+          ansible.builtin.uri:
+            url: "{{ test_skyline_api_url }}/login"
+            method: POST
+            body_format: json
+            body:
+              region: "{{ test_skyline_auth.region_name }}"
+              domain: "{{ test_skyline_auth.auth.user_domain_name }}"
+              username: "{{ test_skyline_auth.auth.username }}"
+              password: "{{ test_skyline_auth.auth.password }}"
+            headers:
+              Accept: application/json
+            validate_certs: false
+          no_log: true
+          register: test_skyline_login
+          until:
+            - test_skyline_login is success
+            - test_skyline_login.json.keystone_token is defined
+          retries: "{{ test_skyline_retries }}"
+          delay: "{{ test_skyline_delay }}"
+
+    - name: Check Skyline SSO is {{ 'enabled' if test_skyline_sso_enabled | bool else 'disabled' }}
+      ansible.builtin.uri:
+        url: "{{ test_skyline_api_url }}/sso"
+        headers:
+          Accept: application/json
+        validate_certs: false
+      register: test_skyline_sso
+      until:
+        - test_skyline_sso is success
+        - test_skyline_sso.json.enable_sso == test_skyline_sso_enabled | bool
+      retries: "{{ test_skyline_retries }}"
+      delay: "{{ test_skyline_delay }}"
