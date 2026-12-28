@@ -7,9 +7,11 @@
       - ^ansible/group_vars/all/bifrost.yml
       - ^ansible/roles/bifrost/
       - ^roles/kolla-ansible-(deploy|test|upgrade)-bifrost/
+      - ^tests/playbooks/scenarios/bifrost(-setup)?.yml
       - ^tests/templates/globals-scenario/bifrost\.j2
     vars:
       scenario: bifrost
+      openstack_core_enabled: false
       scenario_images_core:
         - ^bifrost
 
